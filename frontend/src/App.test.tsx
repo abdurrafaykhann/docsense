@@ -13,7 +13,10 @@ const ME = {
   workspaces: [{ workspace_id: 1, name: 'Acme', slug: 'acme', role: 'owner' }],
 }
 
-beforeEach(() => localStorage.clear())
+beforeEach(() => {
+  localStorage.clear()
+  location.hash = '#/login'
+})
 afterEach(() => vi.restoreAllMocks())
 
 function renderApp() {
@@ -23,6 +26,14 @@ function renderApp() {
     </AuthProvider>,
   )
 }
+
+test('anonymous visitors land on the landing page and can open the demo', async () => {
+  location.hash = ''
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(json({}, 401))
+  renderApp()
+  expect(await screen.findByRole('heading', { level: 1 })).toHaveAccessibleName(/receipts in/i)
+  expect(screen.getByRole('link', { name: 'Open the demo' })).toHaveAttribute('href', '#/login')
+})
 
 test('anonymous user sees the login form and a failed login shows the error', async () => {
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(

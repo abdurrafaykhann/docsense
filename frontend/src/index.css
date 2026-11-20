@@ -248,6 +248,26 @@ nav a[aria-current='page'] {
     0 0 18px -2px rgb(124 92 255 / 0.65) !important;
 }
 
+/* Landing: rotating tagline fades in; the headline splits into cyan and pink while it glitches. */
+@keyframes ds-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ds-fade {
+  animation: ds-fade-in 450ms ease both;
+}
+.ds-glitch {
+  text-shadow:
+    2px 0 rgb(34 211 238 / 0.8),
+    -2px 0 rgb(244 114 182 / 0.8);
+}
+
 /* Page titles: one confident size on every page. */
 main h1.text-xl {
   font-size: 1.625rem;

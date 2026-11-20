@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { useAuth } from './auth/AuthContext'
+import LandingPage from './pages/LandingPage'
 import { useHashLocation } from './hooks/useHashRoute'
 import AgentPage from './pages/AgentPage'
 import AnalyticsPage from './pages/AnalyticsPage'
@@ -25,6 +27,10 @@ export default function App() {
   const { me, loading } = useAuth()
   const { parts: route, query } = useHashLocation()
   useLiquidGlass('.ds-nav', Boolean(me))
+  // After signing in, leave the login route so the navigation highlights Documents.
+  useEffect(() => {
+    if (me && route[0] === 'login') location.hash = '#/documents'
+  }, [me, route])
   if (loading)
     return (
       <div className="relative min-h-screen">
@@ -32,7 +38,7 @@ export default function App() {
         <p className="relative z-10 p-6 text-slate-400">Loading…</p>
       </div>
     )
-  if (!me) return <LoginPage />
+  if (!me) return route[0] === 'login' ? <LoginPage /> : <LandingPage />
 
   const workspaceId = me.workspaces[0]?.workspace_id
   const [section, arg] = route
