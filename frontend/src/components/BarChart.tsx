@@ -31,7 +31,7 @@ export default function BarChart({
               <span className="h-3 rounded bg-slate-800">
                 <span
                   data-testid="bar"
-                  className="block h-3 rounded bg-caramel"
+                  className="block h-3 rounded bg-gradient-to-t from-indigo-500 to-cyan-300 shadow-[0_0_12px_rgba(124,92,255,0.55)]"
                   style={{ width: `${Math.max(2, (d.value / max) * 100)}%` }}
                 />
               </span>

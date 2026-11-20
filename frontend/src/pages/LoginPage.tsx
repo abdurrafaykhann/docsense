@@ -12,22 +12,22 @@ const FEATURES = [
   {
     title: 'Reads photos and PDFs',
     text: 'OCR plus a layout model find the vendor, totals and line items.',
-    dot: '#6b4f3a',
+    dot: '#a78bfa',
   },
   {
     title: 'Checks the maths',
     text: 'Line totals, 18% GST and NTN/STRN formats are verified in code.',
-    dot: '#71835e',
+    dot: '#34d399',
   },
   {
     title: 'Answers with sources',
     text: 'Every answer cites the page it came from, or says it does not know.',
-    dot: '#a67c5b',
+    dot: '#22d3ee',
   },
   {
     title: 'Spots problems',
     text: 'Duplicates, price creep and unusual amounts are flagged for you.',
-    dot: '#c08a35',
+    dot: '#f472b6',
   },
 ]
 
@@ -59,7 +59,7 @@ export default function LoginPage() {
   }
 
   const input =
-    'w-full rounded-xl border border-line bg-cream px-3.5 py-2.5 text-sm text-espresso placeholder:text-slate-500 outline-none focus:border-indigo-400'
+    'w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none focus:border-indigo-400'
 
   return (
     <div className="relative min-h-screen overflow-hidden">
@@ -90,7 +90,10 @@ export default function LoginPage() {
                 className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3.5"
               >
                 <p className="flex items-center gap-2 font-medium text-slate-100">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: f.dot }} />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ background: f.dot, boxShadow: `0 0 10px ${f.dot}` }}
+                  />
                   {f.title}
                 </p>
                 <p className="mt-1 text-slate-400">{f.text}</p>

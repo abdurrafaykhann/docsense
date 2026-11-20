@@ -82,7 +82,7 @@ export default function App() {
               {link('#/settings', 'Settings', section === 'settings')}
               <span
                 title={me.user.email}
-                className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cocoa to-[#4a3628] text-xs font-semibold text-cream shadow-[inset_0_1px_0_rgba(255,253,249,0.25)]"
+                className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-400 to-fuchsia-500 text-xs font-semibold text-white shadow-[0_0_14px_rgba(167,139,250,0.55),inset_0_1px_0_rgba(255,255,255,0.35)]"
               >
                 {initials}
               </span>

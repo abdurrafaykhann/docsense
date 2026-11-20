@@ -35,7 +35,7 @@ export function useLiquidGlass(
             shadow: true,
             specular: !reduceMotion,
             reveal: 'fade',
-            tint: 'rgba(233, 216, 196, 0.34)',
+            tint: 'rgba(20, 14, 60, 0.35)',
             ...options,
           })
           lenses = (Array.isArray(made) ? made : [made]).filter(Boolean) as Lens[]
