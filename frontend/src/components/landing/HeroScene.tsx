@@ -203,8 +203,9 @@ function crumpledGeometry(seed: number) {
   return geo
 }
 
-const RECEIPT_Y = [1.5, 0.6, -0.2, 1.1]
-const RECEIPT_Z = [1.4, 2.2, 0.6, 1.8]
+const RECEIPT_Y = [1.5, 0.6, -0.2, 1.1, 0.2, 1.7]
+const RECEIPT_Z = [1.4, 2.2, 0.6, 1.8, 1.0]
+const RECEIPT_COUNT = 10
 
 function Receipt({ i, t, tex }: { i: number; t: MutableRefObject<number>; tex: THREE.Texture }) {
   const ref = useRef<THREE.Mesh>(null)
@@ -212,19 +213,23 @@ function Receipt({ i, t, tex }: { i: number; t: MutableRefObject<number>; tex: T
   useFrame(() => {
     const m = ref.current
     if (!m) return
-    const u = (t.current - i * 0.7) / 2.5
+    const u = (t.current - i * 0.3) / 2.4
     if (u < 0 || u > 1) {
       m.visible = false
       return
     }
     m.visible = true
     const e = smooth(u)
-    const sx = -4.6
-    const ex = -1.5
+    // Even receipts arrive from the left, odd ones from the right.
+    const dir = i % 2 ? 1 : -1
+    const sx = dir * 4.8
+    const ex = dir * 1.5
+    const endY = dir < 0 ? 0.5 : 0.95
+    const y0 = RECEIPT_Y[i % RECEIPT_Y.length]!
     m.position.set(
       sx + (ex - sx) * e,
-      RECEIPT_Y[i % 4]! + (0.5 - RECEIPT_Y[i % 4]!) * e + Math.sin(e * Math.PI) * 0.7,
-      RECEIPT_Z[i % 4]! + (0.25 - RECEIPT_Z[i % 4]!) * e,
+      y0 + (endY - y0) * e + Math.sin(e * Math.PI) * 0.7,
+      RECEIPT_Z[i % RECEIPT_Z.length]! + (0.25 - RECEIPT_Z[i % RECEIPT_Z.length]!) * e,
     )
     const spin = (1 - e) * (i % 2 ? 1 : -1)
     m.rotation.set(spin * 2.4, spin * 1.6, spin * (3 + i))
@@ -309,7 +314,7 @@ function Machine({
       const cu = time - CARD_START
       c.visible = cu > 0 && cu < 3.1
       const e = easeOut(cu / 1.0)
-      c.position.set(1.15 + 2.0 * e, -0.15 + 0.5 * e, 0.3 + 0.6 * e)
+      c.position.set(1.15 + 2.0 * e, -0.6 + 0.85 * e, 0.3 + 0.6 * e)
       c.rotation.set(0, -0.25 * e, 0.05 * e)
       c.scale.setScalar(0.55 + 0.45 * e)
       cm.opacity = 1 - smooth((cu - 2.5) / 0.6)
@@ -339,9 +344,18 @@ function Machine({
         <planeGeometry args={[0.04, 1.06]} />
         <meshBasicMaterial color="#22d3ee" toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
-      {/* output slot on the right */}
-      <mesh position={[1.42, -0.15, 0.3]}>
-        <boxGeometry args={[0.1, 0.9, 1.0]} />
+      {/* second intake on the right, above the output slot */}
+      <mesh position={[1.42, 0.95, 0.25]}>
+        <boxGeometry args={[0.1, 0.6, 1.1]} />
+        <meshBasicMaterial color="#05030f" />
+      </mesh>
+      <mesh position={[1.475, 0.95, 0.25]}>
+        <planeGeometry args={[0.04, 0.66]} />
+        <meshBasicMaterial color="#f472b6" toneMapped={false} side={THREE.DoubleSide} />
+      </mesh>
+      {/* output slot on the right, lower down */}
+      <mesh position={[1.42, -0.55, 0.3]}>
+        <boxGeometry args={[0.1, 0.8, 1.0]} />
         <meshBasicMaterial color="#05030f" />
       </mesh>
       {/* screen */}
@@ -372,8 +386,8 @@ function Machine({
           side={THREE.DoubleSide}
         />
       </mesh>
-      {receiptTex.map((tex, i) => (
-        <Receipt key={i} i={i} t={t} tex={tex} />
+      {Array.from({ length: RECEIPT_COUNT }, (_, i) => (
+        <Receipt key={i} i={i} t={t} tex={receiptTex[i % receiptTex.length]!} />
       ))}
     </group>
   )
