@@ -129,57 +129,92 @@ export const FEATURES: Feature[] = [
   },
 ]
 
-function BrowserFrame({ feature }: { feature: Feature }) {
+/**
+ * The framed screenshot with its pins. `compact` is the phone version: small numbered dots and a
+ * legend underneath, because labels laid over a small screenshot overlap each other.
+ */
+function BrowserFrame({ feature, compact = false }: { feature: Feature; compact?: boolean }) {
   return (
-    <div
-      className="overflow-hidden rounded-2xl border border-indigo-400/30 bg-slate-900 shadow-[0_30px_80px_-30px_rgba(124,92,255,0.6)]"
-      aria-hidden="true"
-    >
-      <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.04] px-4 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-        <span className="ml-3 truncate rounded-md bg-white/[0.06] px-3 py-0.5 font-mono text-[11px] text-slate-400">
-          {feature.url}
-        </span>
+    <>
+      <div
+        className="overflow-hidden rounded-2xl border border-indigo-400/30 bg-slate-900 shadow-[0_30px_80px_-30px_rgba(124,92,255,0.6)]"
+        aria-hidden="true"
+      >
+        <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.04] px-4 py-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+          <span className="ml-3 truncate rounded-md bg-white/[0.06] px-3 py-0.5 font-mono text-[11px] text-slate-400">
+            {feature.url}
+          </span>
+        </div>
+        <div className="relative aspect-[16/10] bg-slate-950">
+          {(compact ? [feature] : FEATURES).map((f) => (
+            <img
+              key={f.key}
+              src={f.image}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500"
+              style={{ opacity: f.key === feature.key ? 1 : 0 }}
+            />
+          ))}
+          {feature.pins.map((p, i) => (
+            <div
+              key={`${feature.key}-${i}`}
+              className="ds-fade absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
+              style={{ left: `${p.x}%`, top: `${p.y}%`, animationDelay: `${i * 120}ms` }}
+            >
+              {compact ? (
+                <span
+                  className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-white text-[10px] font-bold text-slate-950"
+                  style={{
+                    background: p.color ?? '#a78bfa',
+                    boxShadow: `0 0 12px ${p.color ?? '#a78bfa'}`,
+                  }}
+                >
+                  {i + 1}
+                </span>
+              ) : (
+                <>
+                  <span className="relative flex h-3.5 w-3.5">
+                    <span
+                      className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70"
+                      style={{ background: p.color ?? '#a78bfa' }}
+                    />
+                    <span
+                      className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white"
+                      style={{
+                        background: p.color ?? '#a78bfa',
+                        boxShadow: `0 0 14px ${p.color ?? '#a78bfa'}`,
+                      }}
+                    />
+                  </span>
+                  <span className="rounded-md border border-white/15 bg-slate-950/90 px-2 py-1 text-[11px] font-medium whitespace-nowrap text-white shadow-lg backdrop-blur">
+                    {p.label}
+                  </span>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="relative aspect-[16/10] bg-slate-950">
-        {FEATURES.map((f) => (
-          <img
-            key={f.key}
-            src={f.image}
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500"
-            style={{ opacity: f.key === feature.key ? 1 : 0 }}
-          />
-        ))}
-        {feature.pins.map((p, i) => (
-          <div
-            key={`${feature.key}-${i}`}
-            className="ds-fade absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
-            style={{ left: `${p.x}%`, top: `${p.y}%`, animationDelay: `${i * 120}ms` }}
-          >
-            <span className="relative flex h-3.5 w-3.5">
+      {compact && (
+        <ol className="mt-3 flex flex-col gap-1.5 text-sm text-slate-300">
+          {feature.pins.map((p, i) => (
+            <li key={p.label} className="flex items-center gap-2">
               <span
-                className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70"
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-slate-950"
                 style={{ background: p.color ?? '#a78bfa' }}
-              />
-              <span
-                className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white"
-                style={{
-                  background: p.color ?? '#a78bfa',
-                  boxShadow: `0 0 14px ${p.color ?? '#a78bfa'}`,
-                }}
-              />
-            </span>
-            <span className="rounded-md border border-white/15 bg-slate-950/90 px-2 py-1 text-[11px] font-medium whitespace-nowrap text-white shadow-lg backdrop-blur">
+              >
+                {i + 1}
+              </span>
               {p.label}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
   )
 }
 
@@ -236,7 +271,7 @@ export default function FeatureTour() {
                 <p className="leading-relaxed text-slate-300">{f.text}</p>
                 {/* On small screens each feature carries its own screenshot. */}
                 <div className="mt-3 lg:hidden">
-                  <BrowserFrame feature={f} />
+                  <BrowserFrame feature={f} compact />
                 </div>
               </li>
             ))}

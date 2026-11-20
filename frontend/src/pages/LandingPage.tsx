@@ -173,7 +173,7 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-slate-950">
+    <div className="relative min-h-screen overflow-x-clip bg-slate-950">
       <section ref={heroRef} className="relative flex min-h-screen flex-col overflow-hidden">
         <div className="ds-ambient" aria-hidden="true" />
         {can3D && (
