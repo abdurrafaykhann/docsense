@@ -5,6 +5,9 @@ import Lenis from 'lenis'
 import Logo from '../components/Logo'
 import StoryScroll from '../components/landing/StoryScroll'
 import FeatureTour from '../components/landing/FeatureTour'
+import ProofSection from '../components/landing/ProofSection'
+import StackSection from '../components/landing/StackSection'
+import CtaFooter from '../components/landing/CtaFooter'
 
 const HeroScene = lazy(() => import('../components/landing/HeroScene'))
 
@@ -278,6 +281,9 @@ export default function LandingPage() {
       </section>
       <StoryScroll />
       <FeatureTour />
+      <ProofSection />
+      <StackSection />
+      <CtaFooter />
     </div>
   )
 }

@@ -32,7 +32,14 @@ test('anonymous visitors land on the landing page and can open the demo', async 
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(json({}, 401))
   renderApp()
   expect(await screen.findByRole('heading', { level: 1 })).toHaveAccessibleName(/receipts in/i)
-  expect(screen.getByRole('link', { name: 'Open the demo' })).toHaveAttribute('href', '#/login')
+  // One in the header and one in the closing section; both lead to sign-in.
+  const links = screen.getAllByRole('link', { name: 'Open the demo' })
+  expect(links.length).toBeGreaterThanOrEqual(2)
+  links.forEach((a) => expect(a).toHaveAttribute('href', '#/login'))
+  expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    expect.stringContaining('linkedin.com/in/'),
+  )
 })
 
 test('anonymous user sees the login form and a failed login shows the error', async () => {
