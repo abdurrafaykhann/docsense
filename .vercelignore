@@ -1,12 +1,36 @@
+# Vercel CLI uploads the whole folder (not just what git tracks), so this is an ALLOWLIST:
+# ignore everything at the top level, then add back only what the site and the API need.
+/*
+!/api
+!/backend
+!/deploy
+!/frontend
+!/seed
+!/vercel.json
+!/requirements.txt
+!/.vercelignore
+
+# Never upload secrets or private data, wherever they are inside the allowed folders.
+.env
+.env.*
+**/.env
+**/.env.*
+*.pem
+*.key
+*.p12
+*.sqlite3
+.claude
+**/.claude
+
+# Dependencies, caches, build output, local media and tests (not needed to build or run the demo).
 node_modules
+**/node_modules
 .git
 backend/.venv
 backend/demo_media
 backend/test_media
 backend/media
-ml/data
-ml/runs
-ml/models
+backend/.pytest_cache
+backend/.ruff_cache
 frontend/dist
 **/__pycache__
-docs/demo

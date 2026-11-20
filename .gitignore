@@ -27,3 +27,7 @@ ml/models/*
 !ml/models/layout-current.pt
 /yolo11n.pt
 /*.pt
+
+.vercel
+.env*
+!.env.example
