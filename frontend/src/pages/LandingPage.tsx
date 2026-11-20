@@ -1,5 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
 import Logo from '../components/Logo'
+import StoryScroll from '../components/landing/StoryScroll'
 
 const HeroScene = lazy(() => import('../components/landing/HeroScene'))
 
@@ -142,6 +146,22 @@ export default function LandingPage() {
     }
   }, [])
 
+  // Smooth scrolling, driven by GSAP's ticker so the pinned story stays in step with it.
+  useEffect(() => {
+    if (import.meta.env.MODE === 'test' || matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return
+    gsap.registerPlugin(ScrollTrigger)
+    const lenis = new Lenis({ lerp: 0.1 })
+    lenis.on('scroll', ScrollTrigger.update)
+    const tick = (time: number) => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    return () => {
+      gsap.ticker.remove(tick)
+      lenis.destroy()
+    }
+  }, [])
+
   useEffect(() => {
     const id = window.setInterval(() => setTagIndex((i) => (i + 1) % TAGLINES.length), 4200)
     return () => window.clearInterval(id)
@@ -255,6 +275,7 @@ export default function LandingPage() {
           </div>
         </footer>
       </section>
+      <StoryScroll />
     </div>
   )
 }
