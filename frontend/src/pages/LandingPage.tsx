@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import Logo from '../components/Logo'
 import StoryScroll from '../components/landing/StoryScroll'
+import FeatureTour from '../components/landing/FeatureTour'
 
 const HeroScene = lazy(() => import('../components/landing/HeroScene'))
 
@@ -276,6 +277,7 @@ export default function LandingPage() {
         </footer>
       </section>
       <StoryScroll />
+      <FeatureTour />
     </div>
   )
 }
