@@ -202,12 +202,12 @@ export default function StoryScroll() {
 
         <div
           aria-hidden="true"
-          className="relative mx-auto flex h-[26rem] w-full max-w-[34rem] items-center justify-center sm:h-[32rem]"
+          className="relative mx-auto mt-28 flex h-[26rem] w-full max-w-[34rem] items-center justify-center sm:h-[32rem] lg:mt-0"
           style={{ perspective: '1400px' }}
         >
           <div
             ref={stack}
-            className="relative h-48 w-72 sm:h-56 sm:w-80"
+            className="relative h-48 w-72 translate-x-10 scale-[0.6] sm:h-56 sm:w-80 sm:translate-x-0 sm:scale-100"
             style={{ transformStyle: 'preserve-3d', transform: 'rotateX(58deg) rotateZ(-30deg)' }}
           >
             {LAYERS.map((l, i) => (

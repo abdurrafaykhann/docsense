@@ -261,8 +261,8 @@ export default function FeatureTour() {
                   itemRefs.current[i] = el
                 }}
                 data-index={i}
-                className="flex min-h-[60vh] flex-col justify-center gap-3 py-6 transition-opacity duration-300 lg:min-h-[70vh]"
-                style={{ opacity: active === i ? 1 : 0.4 }}
+                className="flex min-h-[60vh] flex-col justify-center gap-3 py-6 transition-opacity duration-300 lg:min-h-[70vh] lg:data-[active=false]:opacity-40"
+                data-active={active === i}
               >
                 <p className="ds-eyebrow text-indigo-300">
                   {String(i + 1).padStart(2, '0')} · {f.kicker}

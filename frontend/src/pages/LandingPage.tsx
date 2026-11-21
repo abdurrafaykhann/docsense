@@ -197,13 +197,13 @@ export default function LandingPage() {
               href={REPO}
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg px-3 py-1.5 text-sm text-slate-300 hover:text-white"
+              className="hidden rounded-lg px-3 py-1.5 text-sm sm:inline-block text-slate-300 hover:text-white"
             >
               GitHub
             </a>
             <a
               href="#/login"
-              className="rounded-xl bg-indigo-500 px-4 py-2 text-sm font-medium text-white"
+              className="rounded-xl bg-indigo-500 px-4 py-2 text-sm font-medium whitespace-nowrap text-white"
             >
               Open the demo
             </a>
