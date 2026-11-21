@@ -19,8 +19,6 @@
 *.key
 *.p12
 *.sqlite3
-.claude
-**/.claude
 
 # Dependencies, caches, build output, local media and tests (not needed to build or run the demo).
 node_modules
