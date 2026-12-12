@@ -1,5 +1,7 @@
 # DocSense
 
+Built by **Abdul Rafay Khan**, AI Engineer: [portfolio](https://abdul-rafay-khan-portfolio-plum.vercel.app) · [case study](https://abdul-rafay-khan-portfolio-plum.vercel.app/work/docsense)
+
 [![CI](https://github.com/abdurrafaykhann/docsense/actions/workflows/ci.yml/badge.svg)](https://github.com/abdurrafaykhann/docsense/actions/workflows/ci.yml)
 
 **Live demo (read-only): https://docsense.vercel.app** · log in with `demo@docsense.dev` / `docsense-demo-2025`.
